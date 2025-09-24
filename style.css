@@ -1,0 +1,612 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Navigation Bar Styles */
+.navbar {
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+}
+
+.nav-logo .logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2c3e50;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.nav-logo .logo:hover {
+    color: #3498db;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 16px;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav-link:hover {
+    color: #3498db;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #3498db;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Hamburger Menu Styles */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.hamburger .bar {
+    width: 25px;
+    height: 3px;
+    background-color: #2c3e50;
+    margin: 3px 0;
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+.hamburger.active .bar:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.hamburger.active .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active .bar:nth-child(3) {
+    transform: rotate(45deg) translate(-5px, -6px);
+}
+
+/* Main content styles */
+main {
+    margin-top: 60px;
+    padding: 20px;
+}
+
+section {
+    max-width: 1200px;
+    margin: 0 auto 80px auto;
+    padding: 40px 20px;
+}
+
+section h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+section p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #666;
+}
+
+/* Profile Section Styles */
+.profile-section {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 15px;
+    margin-bottom: 40px;
+}
+
+.profile-container {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 50px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.profile-image {
+    justify-self: start;
+}
+
+.profile-pic {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.profile-pic:hover {
+    transform: scale(1.05);
+}
+
+.profile-info {
+    justify-self: start;
+    align-self: center;
+}
+
+.profile-name {
+    font-size: 48px;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.profile-subtitle {
+    font-size: 24px;
+    color: #3498db;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.profile-description {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #555;
+    max-width: 600px;
+}
+
+/* Side by Side Sections */
+.side-by-side-sections {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Hobbies Section Styles */
+.hobby-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    padding: 40px;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.hobby-section h2 {
+    color: white;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.hobbies-list {
+    list-style: none;
+    padding: 0;
+}
+
+.hobby-item {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease;
+}
+
+.hobby-item:hover {
+    transform: translateY(-5px);
+}
+
+.hobby-item h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.hobby-item p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Aspirations Section Styles */
+.aspiration-section {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border-radius: 15px;
+    padding: 40px;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.aspiration-section h2 {
+    color: white;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.goals-container {
+    display: grid;
+    grid-template-rows: repeat(2, auto);
+    gap: 25px;
+}
+
+.goal-item {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 25px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease;
+}
+
+.goal-item:hover {
+    transform: translateY(-5px);
+}
+
+.goal-item h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.goal-item p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Responsive Design */
+
+/* Large tablets (1024px and below) */
+@media (max-width: 1024px) {
+    .profile-container {
+        gap: 40px;
+    }
+    
+    .profile-pic {
+        width: 220px;
+        height: 220px;
+    }
+    
+    .profile-name {
+        font-size: 42px;
+    }
+    
+    .side-by-side-sections {
+        gap: 35px;
+    }
+}
+
+/* Tablets (768px and below) */
+@media (max-width: 768px) {
+    .nav-container {
+        padding: 0 15px;
+        height: 55px;
+    }
+    
+    .nav-logo .logo {
+        font-size: 22px;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+    
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 55px;
+        flex-direction: column;
+        background-color: #fff;
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+        z-index: 999;
+        padding: 20px 0;
+        gap: 0;
+    }
+    
+    .nav-menu.active {
+        left: 0;
+    }
+    
+    .nav-item {
+        margin: 10px 0;
+    }
+    
+    .nav-link {
+        font-size: 16px;
+        padding: 15px;
+        display: block;
+        border-radius: 8px;
+        margin: 0 20px;
+        transition: background-color 0.3s ease;
+    }
+
+    .nav-link:hover {
+        background-color: #f8f9fa;
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    main {
+        margin-top: 55px;
+    }
+
+    .profile-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        text-align: center;
+        gap: 25px;
+        justify-items: center;
+        align-items: center;
+    }
+
+    .profile-image,
+    .profile-info {
+        justify-self: center;
+        align-self: center;
+    }
+
+    .profile-pic {
+        width: 180px;
+        height: 180px;
+    }
+
+    .profile-name {
+        font-size: 32px;
+        line-height: 1.1;
+    }
+
+    .profile-subtitle {
+        font-size: 20px;
+    }
+
+    .profile-description {
+        font-size: 16px;
+        max-width: 100%;
+    }
+
+    .profile-section {
+        padding: 50px 20px;
+    }
+
+    .side-by-side-sections {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 0 20px;
+    }
+
+    .hobby-section,
+    .aspiration-section {
+        padding: 35px 25px;
+    }
+
+    .hobby-item,
+    .goal-item {
+        padding: 20px;
+        margin-bottom: 15px;
+    }
+
+    .hobby-item h3,
+    .goal-item h3 {
+        font-size: 16px;
+        margin-bottom: 8px;
+    }
+
+    .hobby-item p,
+    .goal-item p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+}
+
+/* Mobile devices (480px and below) */
+@media (max-width: 480px) {
+    .nav-container {
+        padding: 0 10px;
+        height: 50px;
+    }
+    
+    .nav-logo .logo {
+        font-size: 20px;
+    }
+
+    .nav-menu {
+        top: 50px;
+        padding: 15px 0;
+    }
+    
+    .nav-link {
+        font-size: 15px;
+        padding: 12px;
+        margin: 0 15px;
+    }
+
+    .hamburger .bar {
+        width: 22px;
+    }
+
+    main {
+        margin-top: 50px;
+        padding: 10px;
+    }
+
+    .profile-pic {
+        width: 140px;
+        height: 140px;
+    }
+
+    .profile-name {
+        font-size: 26px;
+        margin-bottom: 8px;
+    }
+
+    .profile-subtitle {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    .profile-description {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .profile-section {
+        padding: 30px 15px;
+    }
+
+    .side-by-side-sections {
+        padding: 0 10px;
+        gap: 20px;
+    }
+
+    .hobby-section,
+    .aspiration-section {
+        padding: 25px 18px;
+    }
+
+    .hobby-section h2,
+    .aspiration-section h2 {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .hobby-item,
+    .goal-item {
+        padding: 15px;
+        margin-bottom: 12px;
+    }
+
+    .hobby-item h3,
+    .goal-item h3 {
+        font-size: 15px;
+        margin-bottom: 6px;
+    }
+
+    .hobby-item p,
+    .goal-item p {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    .goals-container {
+        gap: 15px;
+    }
+}
+
+/* Very small devices (320px and below) */
+@media (max-width: 320px) {
+    .nav-container {
+        padding: 0 8px;
+    }
+    
+    .nav-logo .logo {
+        font-size: 18px;
+    }
+
+    .nav-link {
+        font-size: 14px;
+        padding: 10px;
+        margin: 0 10px;
+    }
+
+    .hamburger .bar {
+        width: 20px;
+        height: 2px;
+    }
+
+    .profile-pic {
+        width: 120px;
+        height: 120px;
+    }
+
+    .profile-name {
+        font-size: 22px;
+    }
+
+    .profile-subtitle {
+        font-size: 16px;
+    }
+
+    .profile-description {
+        font-size: 14px;
+    }
+
+    .profile-section {
+        padding: 25px 12px;
+    }
+
+    .side-by-side-sections {
+        padding: 0 8px;
+    }
+
+    .hobby-section,
+    .aspiration-section {
+        padding: 20px 15px;
+    }
+
+    .hobby-section h2,
+    .aspiration-section h2 {
+        font-size: 20px;
+    }
+
+    .hobby-item,
+    .goal-item {
+        padding: 12px;
+    }
+
+    .hobby-item h3,
+    .goal-item h3 {
+        font-size: 14px;
+    }
+
+    .hobby-item p,
+    .goal-item p {
+        font-size: 12px;
+    }
+}
